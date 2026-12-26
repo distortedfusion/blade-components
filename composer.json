@@ -1,6 +1,7 @@
 {
     "name": "ddfsn/blade-components",
     "description": "Blade Components is a hand-crafted, UI component library for building consistent web experiences in Laravel apps.",
+    "homepage": "https://blade-components.com",
     "license": "MIT",
     "keywords": ["laravel", "tailwind", "blade", "components", "distortedfusion", "ddfsn"],
     "authors": [
@@ -17,7 +18,9 @@
         "symfony/http-kernel": "^6.2|^7.0|^8.0"
     },
     "require-dev": {
-        "distortedfusion/php-cs-fixer-config": "^2.1"
+        "distortedfusion/php-cs-fixer-config": "^2.1",
+        "orchestra/testbench": "^10.0|^11.0",
+        "pestphp/pest": "^4.0|^5.0"
     },
     "conflict": {
         "distortedfusion/blade-colors": "*"
@@ -30,15 +33,25 @@
             "DistortedFusion\\BladeComponents\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "DistortedFusion\\BladeComponents\\Tests\\": "tests/src/"
+        }
+    },
     "scripts": {
         "phpcs-fix" : "php-cs-fixer fix --using-cache=no --allow-risky=yes --ansi",
         "phpcs": "php-cs-fixer fix -v --diff --dry-run --allow-risky=yes --ansi",
+        "pest": "pest",
+        "pest-coverage": "pest --coverage",
         "test": [
-            "@phpcs"
+            "@phpcs",
+            "@pest"
         ]
     },
     "scripts-descriptions": {
         "phpcs": "Runs coding style test suite",
+        "pest": "Runs unit and function tests",
+        "pest-coverage": "Runs unit and function tests with code coverage",
         "test": "Runs all tests"
     },
     "extra": {
@@ -46,6 +59,12 @@
             "providers": [
                 "DistortedFusion\\BladeComponents\\LayoutServiceProvider"
             ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
         }
     },
     "minimum-stability": "dev",
