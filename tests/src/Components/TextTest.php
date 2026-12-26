@@ -81,3 +81,8 @@ it('renders descriptions', function () {
     expect(render('<x-description title="Name">Jane</x-description>'))
         ->toMatch('/<dt[^>]*>Name<\/dt> <dd>Jane<\/dd>/');
 });
+
+it('toggles the scrollbar of preformatted text', function () {
+    expect(render('<x-pre>code</x-pre>'))->toContain('[scrollbar-width:_thin]')
+        ->and(render('<x-pre :scrollbar="false">code</x-pre>'))->toContain('[scrollbar-width:_none]');
+});

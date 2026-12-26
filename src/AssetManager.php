@@ -71,7 +71,7 @@ class AssetManager
     {
         return $this->fileResponse(
             request: $request,
-            path: __DIR__.'/../dist/blade-components.js',
+            path: static::distPath('blade-components.js'),
             contentType: 'text/javascript'
         );
     }
@@ -80,7 +80,7 @@ class AssetManager
     {
         return $this->fileResponse(
             request: $request,
-            path: __DIR__.'/../dist/blade-components.min.js',
+            path: static::distPath('blade-components.min.js'),
             contentType: 'text/javascript'
         );
     }
@@ -132,7 +132,7 @@ HTML;
 
     public static function ddfsnScripts(array $options = []): ?string
     {
-        $manifestPath = __DIR__.'/../dist/manifest.json';
+        $manifestPath = static::distPath('manifest.json');
 
         if (! file_exists($manifestPath)) {
             return null;
@@ -191,6 +191,18 @@ HTML;
         $response->isNotModified($request);
 
         return $response;
+    }
+
+    /**
+     * Get the path to a built asset.
+     *
+     * @param string $file
+     *
+     * @return string
+     */
+    protected static function distPath(string $file): string
+    {
+        return __DIR__.'/../dist/'.$file;
     }
 
     private function minifyCss(string $css): string

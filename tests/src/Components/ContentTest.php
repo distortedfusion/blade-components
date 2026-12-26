@@ -53,6 +53,12 @@ it('renders avatars', function () {
         ->and(render('<x-avatar src="/a.png" />'))->not->toContain('srcset');
 });
 
+it('replaces the avatar icon with the icon slot', function () {
+    expect(render('<x-avatar><x-slot:icon><b>JD</b></x-slot></x-avatar>'))
+        ->toContain('<b>JD</b>')
+        ->not->toContain('<svg');
+});
+
 it('renders badges', function (string $style) {
     expect(render('<x-badge :style="$style"><x-slot:icon><i>!</i></x-slot> New</x-badge>', ['style' => $style]))
         ->toContain('text-[var(--'.$style.'-foreground)]', '<i>!</i>', 'New');

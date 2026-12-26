@@ -9,6 +9,7 @@ use BladeUI\Icons\BladeIconsServiceProvider;
 use DistortedFusion\BladeComponents\BladeComponents;
 use DistortedFusion\BladeComponents\Components;
 use DistortedFusion\BladeComponents\LayoutServiceProvider;
+use DistortedFusion\BladeComponents\Tests\Fixtures\FixtureAssetManager;
 use DistortedFusion\BladeComponents\ThemeManager;
 use Illuminate\View\DynamicComponent;
 use Orchestra\Testbench\TestCase as Orchestra;
@@ -30,6 +31,7 @@ abstract class TestCase extends Orchestra
         Components\ListGroup\Item::class,
         Components\Text\DateTime::class,
         DynamicComponent::class,
+        FixtureAssetManager::class,
     ];
 
     protected function tearDown(): void

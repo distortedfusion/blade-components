@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 use DistortedFusion\BladeComponents\AssetManager;
 use DistortedFusion\BladeComponents\BladeComponents;
+use DistortedFusion\BladeComponents\Tests\Fixtures\FixtureAssetManager;
 use DistortedFusion\BladeComponents\ThemeManager;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-
-// The dist directory is a build artifact and not available in every environment.
-$distIsMissing = ! file_exists(__DIR__.'/../../dist/manifest.json');
 
 it('serves the stylesheet', function () {
     $response = $this->get('/ddfsn/blade-components.css')
@@ -39,12 +37,22 @@ it('responds with not modified when the stylesheet etag matches', function (stri
     $this->get($uri, ['If-None-Match' => '"outdated"'])->assertOk();
 })->with(['/ddfsn/blade-components.css', '/ddfsn/blade-components.min.css']);
 
-it('serves the scripts', function (string $uri) {
-    $response = $this->get($uri)->assertOk();
+it('serves the scripts', function (string $file) {
+    FixtureAssetManager::boot($this->app->make('blade.compiler'), $this->app->make('router'));
 
-    expect($response->headers->get('Content-Type'))->toStartWith('text/javascript');
-})->with(['/ddfsn/blade-components.js', '/ddfsn/blade-components.min.js'])
-    ->skip($distIsMissing, 'Requires the built assets.');
+    $response = $this->get('/ddfsn/'.$file)->assertOk();
+
+    expect($response->headers->get('Content-Type'))->toStartWith('text/javascript')
+        ->and($response->baseResponse->getFile()->getContent())
+        ->toBe(file_get_contents(__DIR__.'/Fixtures/assets/'.$file));
+})->with(['blade-components.js', 'blade-components.min.js']);
+
+it('responds with not found when the scripts are not built', function (string $file) {
+    FixtureAssetManager::$directory = 'missing';
+    FixtureAssetManager::boot($this->app->make('blade.compiler'), $this->app->make('router'));
+
+    $this->get('/ddfsn/'.$file)->assertNotFound();
+})->with(['blade-components.js', 'blade-components.min.js']);
 
 it('creates cacheable file responses', function () {
     $manager = new AssetManager();
@@ -75,18 +83,29 @@ it('links the versioned stylesheet', function (string $environment, string $file
     ['production', 'blade-components.min.css'],
 ]);
 
-it('links the versioned script', function (string $environment, string $file) {
+it('links the versioned script', function (string $environment, string $path) {
     $this->app['env'] = $environment;
 
-    $manifest = json_decode(file_get_contents(__DIR__.'/../../dist/manifest.json'), true);
+    // Livewire is installed as a dev dependency, which adds the navigate attribute...
+    $script = '<script src="http://localhost/ddfsn/'.$path.'" data-navigate-once';
 
-    expect(render('@ddfsnScripts'))
-        ->toContain('src="http://localhost/ddfsn/'.$file.'?id='.$manifest['/'.$file].'"')
-        ->and(BladeComponents::ddfsnScripts(['nonce' => 'abc']))->toContain(' nonce="abc"');
+    expect(FixtureAssetManager::ddfsnScripts())->toBe($script.'></script>')
+        ->and(FixtureAssetManager::ddfsnScripts(['nonce' => 'abc']))->toBe($script.' nonce="abc"></script>');
 })->with([
-    ['local', 'blade-components.js'],
-    ['production', 'blade-components.min.js'],
-])->skip($distIsMissing, 'Requires the built assets.');
+    ['local', 'blade-components.js?id=devhash'],
+    ['production', 'blade-components.min.js?id=minhash'],
+]);
+
+it('does not link the script when the assets are not built', function () {
+    FixtureAssetManager::$directory = 'missing';
+
+    expect(FixtureAssetManager::ddfsnScripts())->toBeNull();
+});
+
+it('renders the script using the directive', function () {
+    // The output depends on the assets being built...
+    expect(render('@ddfsnScripts'))->toBe((string) AssetManager::ddfsnScripts());
+});
 
 it('renders the appearance script', function () {
     expect(render('@ddfsnAppearance'))

@@ -56,3 +56,9 @@ it('passes the list group style to its items', function () {
         ->toContain('data-style="pills"', 'inset-x-1')
         ->not->toContain('-inset-x-3');
 });
+
+it('replaces the indicator icon with the indicator slot', function () {
+    expect(render('<x-list-group-item href="/">Item <x-slot:indicator><b>Go</b></x-slot></x-list-group-item>'))
+        ->toContain('<b>Go</b>')
+        ->not->toContain('<svg');
+});

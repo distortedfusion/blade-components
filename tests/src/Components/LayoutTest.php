@@ -35,6 +35,12 @@ it('renders the sidebar toggle', function () {
         ->toContain(e("\$dispatch('sidebar:toggle')"), 'aria-label="Toggle sidebar"', 'lg:hidden', iconMarkup('heroicon-o-star'));
 });
 
+it('replaces the sidebar toggle icon with the icon slot', function () {
+    expect(render('<x-sidebar-toggle><x-slot:icon><b>Menu</b></x-slot></x-sidebar-toggle>'))
+        ->toContain('<b>Menu</b>')
+        ->not->toContain('<svg');
+});
+
 it('renders layout icons', function () {
     expect(render('<x-layout-icon icon="heroicon-o-star" style="outline" size="lg" />'))
         ->toContain('w-12', 'border-[var(--border)]', iconMarkup('heroicon-o-star'));
