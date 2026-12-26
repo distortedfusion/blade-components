@@ -9,7 +9,7 @@ trait FormatsSize
     /**
      * Formats bytes to a human readable format.
      *
-     * @param string $bytes
+     * @param int $bytes
      *
      * @return string
      */
