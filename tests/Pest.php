@@ -2,6 +2,6 @@
 
 declare(strict_types=1);
 
-use DistortedFusion\Menu\Tests\TestCase;
+use DistortedFusion\BladeComponents\Tests\TestCase;
 
 pest()->extend(TestCase::class)->in('src');
