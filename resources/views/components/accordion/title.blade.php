@@ -7,9 +7,9 @@ use DistortedFusion\BladeComponents\BladeComponents;
     :indicator-icon="$indicatorIcon"
     {{ $attributes }}>
     @if($indicator ?? false)
-        <x-slot:indictor>
+        <x-slot:indicator>
             {{ $indicator }}
-        </x-slot:indictor>
+        </x-slot:indicator>
     @endif
     <x-dynamic-component
         :component="BladeComponents::componentAliasWithPrefix('heading')"

@@ -6,6 +6,7 @@ use DistortedFusion\BladeComponents\BladeComponents;
     :component="BladeComponents::componentAliasWithPrefix('heading')"
     :heading-level="$headingLevel"
     :as-heading="$asHeading"
-    :size="$size">
+    :size="$size"
+    {{ $attributes }}>
     {{ $slot }}
 </x-dynamic-component>

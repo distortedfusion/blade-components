@@ -9,10 +9,10 @@ use NumberFormatter;
 
 trait LocalizesFormattedNumbers
 {
-    public function getCurrencyFormatter(int $precision = 0, ?string $locale = null): NumberFormatter
+    public function getCurrencyFormatter(int $precision = 0, ?string $locale = null, string $currency = 'EUR'): NumberFormatter
     {
         $formatter = new NumberFormatter($locale ?: App::getLocale(), NumberFormatter::CURRENCY);
-        $formatter->setTextAttribute(NumberFormatter::CURRENCY_CODE, 'EUR');
+        $formatter->setTextAttribute(NumberFormatter::CURRENCY_CODE, $currency);
         $formatter->setAttribute(NumberFormatter::MAX_FRACTION_DIGITS, $precision);
 
         return $formatter;

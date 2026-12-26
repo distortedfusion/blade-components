@@ -39,7 +39,8 @@ class Currency extends Component
     public function formattedData(): ?string
     {
         return $this->getCurrencyFormatter(
-            precision: 2
+            precision: 2,
+            currency: $this->currency,
         )->format($this->value);
     }
 }
