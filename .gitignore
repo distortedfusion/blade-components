@@ -5,12 +5,16 @@
 /.idea
 /.vscode
 
+.php-cs-fixer.cache
+
 /coverage
 /phpunit.xml
+.phpunit.result.cache
+.phpunit.cache
+clover.xml
 
 .DS_Store
 Thumbs.db
 
-.php-cs-fixer.cache
 composer.lock
 composer.phar
