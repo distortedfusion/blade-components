@@ -16,7 +16,9 @@ trait FormatsSize
     public static function formatBytes(int $bytes): string
     {
         $si_prefix = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
-        $class = min((int) log($bytes, 1024), count($si_prefix) - 1);
+
+        // Only positive values have a logarithm that can be represented as an integer...
+        $class = $bytes > 0 ? min((int) log($bytes, 1024), count($si_prefix) - 1) : 0;
 
         return sprintf('%1.2f', $bytes / pow(1024, $class)).' '.$si_prefix[$class];
     }

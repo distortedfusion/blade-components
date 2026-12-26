@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `currency` attribute on `x-currency` components is now respected, previously all values were formatted as `EUR`.
 - The `indicator` slot on `x-accordion-title` components is now rendered instead of the default indicator icon.
 - Additional attributes, like `class` and `id`, on `x-card-title` components are now passed to the heading.
+- Formatting zero or negative sizes using the `FormatsSize` trait no longer casts a non-finite value to an integer.
 
 ## [1.7.0] - 2026-11-11
 
