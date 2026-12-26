@@ -11,13 +11,13 @@ jobs:
       matrix:
         php: [8.4, 8.5, 8.6]
         extensions: [bcmath, mbstring]
-        laravel: [11.*, 12.*, 13.*]
+        laravel: [12.*, 13.*]
         stability: [prefer-stable]
         composer-flags: ['']
         experimental: [false]
         exclude:
           - php: 8.6
-            laravel: [11.*, 12.*]
+            laravel: 12.*
 
     continue-on-error: ${{ matrix.experimental }}
 

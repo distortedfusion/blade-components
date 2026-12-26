@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- Support for Laravel 11.x has been removed.
+
 ## [1.7.0] - 2026-11-11
 
 ### Added

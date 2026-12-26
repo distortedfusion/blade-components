@@ -11,11 +11,11 @@
         }
     ],
     "require": {
-        "php": "^8.0",
+        "php": "^8.4",
         "illuminate/routing": "*",
         "illuminate/support": "*",
         "blade-ui-kit/blade-heroicons": "^2.6",
-        "symfony/http-kernel": "^6.2|^7.0|^8.0"
+        "symfony/http-kernel": "^7.2|^8.0"
     },
     "require-dev": {
         "distortedfusion/php-cs-fixer-config": "^2.1",
