@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.1] - 2027-01-01
+
 ### Fixed
 
 - Transitions on `x-btn` components are now paused when switching the appearance using `$ddfsn`, previously this only happened when the system preference changed or after navigating with Livewire.
