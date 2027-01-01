@@ -3,6 +3,9 @@
     'align-middle p-2 [&:has([role="checkbox"])]:p-0',
     '[:where(&)]:bg-[var(--background)] transition-colors',
 
+    // Pause transitions during appearance changes...
+    '[[data-ddfsn-pause-transitions]_&]:transition-none',
+
     '[:where(&)]:text-left' => $align === 'start',
     '[:where(&)]:text-center' => $align === 'center',
     '[:where(&)]:text-right' => $align === 'end',

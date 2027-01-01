@@ -128,3 +128,8 @@ it('renders stacks', function () {
 it('styles loading indicators', function (string $component, string $style) {
     expect(render('<x-'.$component.' :style="$style" />', ['style' => $style]))->toContain('[var(--'.$style.')]');
 })->with(['pulser', 'spinner', 'three-dot'])->with(['primary', 'success', 'info', 'warning', 'danger']);
+
+it('pauses transitions during appearance changes', function (string $component) {
+    expect(htmlspecialchars_decode(render('<x-'.$component.'>Content</x-'.$component.'>')))
+        ->toContain('[[data-ddfsn-pause-transitions]_&]:transition-none');
+})->with(['btn', 'table-head', 'table-cell', 'progress-bar']);

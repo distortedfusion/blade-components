@@ -45,7 +45,7 @@ export class State {
         Alpine.magic("ddfsn", () => ddfsn);
 
         Alpine.effect(() => {
-            applyAppearance(ddfsn.appearance);
+            this.withoutTransitions(() => applyAppearance(ddfsn.appearance));
         });
 
         this.watchForMediaChanges(ddfsn, applyAppearance);
@@ -58,20 +58,22 @@ export class State {
         media.addEventListener("change", () => {
             ddfsn.triggerReactivityCounter++;
 
-            this.pauseTransitions();
-            applyAppearance(ddfsn.appearance);
-            this.resumeTransitions();
+            this.withoutTransitions(() => applyAppearance(ddfsn.appearance));
         });
     }
 
     watchForLivewireNavigate(ddfsn, applyAppearance) {
         document.addEventListener("livewire:navigating", (e) => {
             e.detail.onSwap(() => {
-                this.pauseTransitions();
-                applyAppearance(ddfsn.appearance);
-                this.resumeTransitions();
+                this.withoutTransitions(() => applyAppearance(ddfsn.appearance));
             });
         });
+    }
+
+    withoutTransitions(callback) {
+        this.pauseTransitions();
+        callback();
+        this.resumeTransitions();
     }
 
     pauseTransitions() {
