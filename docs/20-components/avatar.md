@@ -41,6 +41,7 @@ Control the avatar size by setting the `size` attribute.
 
 ```blade-component-code
 <div class="flex items-start justify-center gap-8 max-md:flex-col">
+    <x-avatar size="xxs" />
     <x-avatar size="xs" />
     <x-avatar size="sm" />
     <x-avatar />
@@ -118,5 +119,5 @@ Avatar::setDefaultIcon(icon: 'heroicon-o-user');
 | `src`     | `null`            | `string` &#124;&#124; `null`<br>The image source.                                                                                                        |
 | `srcset`  | `null`            | `string` &#124;&#124; `null`<br>The image source set, used for [responsive images](https://developer.mozilla.org/en-US/docs/Web/HTML/Responsive_images). |
 | `alt`     | `null`            | `string` &#124;&#124; `null`<br>The image alternate text.                                                                                                |
-| `size`    | `default`         | `string`<br>Possible values `default`, `xs`, `sm` or `lg`.                                                                                               |
+| `size`    | `default`         | `string`<br>Possible values `default`, `xxs`, `xs`, `sm` or `lg`.                                                                                               |
 | `icon`    | `heroicon-o-user` | `string` &#124;&#124; `null`                                                                                                                             |

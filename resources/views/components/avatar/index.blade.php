@@ -3,7 +3,7 @@
     'bg-[var(--muted)] text-[var(--muted-foreground)]',
     'ring-1 ring-[var(--background)]',
 
-    // Border element, will be overlain with the image.
+    // Border element, will be overlaid with the image...
     'after:content-[\'\'] after:absolute after:inset-0 after:border after:border-[var(--border)]',
 
     'rounded-[var(--radius)] after:rounded-[var(--radius)]' => ! $circle,
@@ -13,6 +13,7 @@
     '[&_[data-slot=icon]]:size-4 w-9' => $size === 'default',
     '[&_[data-slot=icon]]:size-4 w-8' => $size === 'sm',
     '[&_[data-slot=icon]]:size-3 w-6' => $size === 'xs',
+    '[&_[data-slot=icon]]:size-3 w-4' => $size === 'xxs',
 ]) }}>
     <div class="absolute inset-0">
         <div class="flex items-center justify-center absolute inset-0">
@@ -29,8 +30,7 @@
                 @if(! is_null($srcset))
                 srcset="{{ $srcset }}"
                 @endif
-                alt="{{ $alt }}"
-                />
+                alt="{{ $alt }}" />
         @endif
     </div>
 </div>
