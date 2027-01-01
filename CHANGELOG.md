@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added `xxs` size to `x-avatar` component.
 
+### Changed
+
+- Adjusted the overlap for `x-avatar-stack` elements.
+
 ### Removed
 
 - Support for Laravel 11.x has been removed.
