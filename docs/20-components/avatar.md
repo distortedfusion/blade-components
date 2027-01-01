@@ -66,6 +66,12 @@ Stack multiple avatars by wrapping them in a `<x-avatar.stack>` component.
 ```blade-component-code
 <div class="flex items-start justify-center gap-8 max-md:flex-col">
     <x-avatar.stack>
+        <x-avatar size="xxs" />
+        <x-avatar size="xxs" />
+        <x-avatar size="xxs" />
+    </x-avatar.stack>
+
+    <x-avatar.stack>
         <x-avatar size="xs" />
         <x-avatar size="xs" />
         <x-avatar size="xs" />
