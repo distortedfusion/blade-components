@@ -2,6 +2,8 @@
 <div data-slot="stack" data-order="{{ $reverse ? 'desc' : 'asc' }}" {{ $attributes->class([
     'flex relative',
 
+    '[&>[data-slot=stack-spacer]]:pointer-events-none',
+
     // Overlap previous/next child in stack...
     '[&>*:not(:first-child)]:-mt-[calc(var(--radius)*2)] flex-col' => ! $reverse,
     '[&>*:not(:last-child)]:-mt-[calc(var(--radius)*2)] flex-col-reverse' => $reverse,
@@ -13,5 +15,6 @@
     '[&>*:not(:last-child):after]:content-[""]' => ! $reverse,
     '[&>*:not(:last-child):before]:content-[""]' => $reverse,
 ]) }}>
+    <div data-slot="stack-spacer"></div>
     {{ $slot }}
 </div>
