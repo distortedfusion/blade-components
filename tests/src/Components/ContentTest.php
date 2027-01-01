@@ -46,7 +46,7 @@ it('renders alerts', function () {
 
 it('renders avatars', function () {
     expect(render('<x-avatar />'))
-        ->toContain('data-size="default"', 'rounded-[var(--radius)]')
+        ->toContain('data-size="default"', 'rounded-[var(--radius-inner)]')
         ->not->toContain('<img')
         ->and(render('<x-avatar src="/a.png" srcset="/a@2x.png 2x" alt="Jane" size="lg" circle />'))
         ->toContain('src="/a.png"', 'srcset="/a@2x.png 2x"', 'alt="Jane"', 'data-size="lg"', 'rounded-full')
