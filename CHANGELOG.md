@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Adjusted the overlap for `x-avatar-stack` elements.
+- #3: Added default y-padding to `x-main` and `x-footer` components.
 
 ### Removed
 
